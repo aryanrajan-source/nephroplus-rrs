@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NephroPlus RRS — Call Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=2" />
+</head>
+<body class="app-body">
+  <div class="app">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="side-logo"><img src="/assets/nephroplus-logo.svg" alt="NephroPlus" /></div>
+      <button class="side-edge-toggle js-side-toggle" aria-label="Toggle sidebar" title="Collapse / expand">‹</button>
+      <nav class="side-menu">
+        <div class="menu-label">MENU</div>
+        <a class="menu-item" href="/dashboard.html"><span class="mi-ic">▦</span><span class="mi-txt">Overview</span></a>
+        <a class="menu-item active"><span class="mi-ic">☎</span><span class="mi-txt">Call Console</span></a>
+        <a class="menu-item" href="/dashboard.html#requests-anchor"><span class="mi-ic">☰</span><span class="mi-txt">Requests</span></a>
+        <a class="menu-item" href="/api/rr/export"><span class="mi-ic">⤓</span><span class="mi-txt">Export</span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="side-tag">Enabling a Normal Life</div>
+        <div class="side-user">
+          <div class="avatar" id="avatar">A</div>
+          <div class="su-info"><b id="nav-user">agent</b><span>NephroPlus RRS</span></div>
+        </div>
+        <button id="logout-btn" class="side-logout">Log out</button>
+      </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <main class="content">
+      <header class="topbar">
+        <button class="side-toggle js-side-toggle" title="Toggle menu">☰</button>
+        <div>
+          <div class="crumb2">NephroPlus RRS · Call Console</div>
+          <h1 class="welcome-h">Live Call</h1>
+        </div>
+        <div class="top-actions">
+          <span class="storage-chip"><span id="storage-status">●</span></span>
+          <a class="btn-ghost" href="/dashboard.html">← Dashboard</a>
+        </div>
+      </header>
+
+      <!-- Insight banner -->
+      <div class="insight">
+        <div class="ins-icon">✦</div>
+        <div class="ins-text">AI voice agent receives the center's call, understands the request, and generates a <b>Resolution Request</b> in real time — <b>powered by Gemini</b>.</div>
+        <div class="ins-pill">✦ Gemini</div>
+      </div>
+
+      <div class="call-grid">
+        <!-- Call panel -->
+        <section class="pcard">
+          <div class="pcard-h"><span>Conversation</span>
+            <span id="rec-indicator" class="rec hidden">● listening…</span>
+          </div>
+          <div class="call-controls">
+            <label class="fld2">
+              <span>Center (optional)</span>
+              <input id="center" placeholder="e.g. Hyderabad – Banjara Hills" />
+            </label>
+            <button id="call-btn" class="btn-call2">📞 Start Call</button>
+          </div>
+          <div id="convo" class="convo"></div>
+          <div class="typebar">
+            <input id="type-input" placeholder="Type caller's words (if mic off)…" />
+            <button id="send-btn" class="btn-primary2 sm">Send</button>
+          </div>
+        </section>
+
+        <!-- RR result panel -->
+        <section class="pcard">
+          <div class="pcard-h"><span>Generated Resolution Request</span></div>
+          <div id="result" class="result empty">No request generated yet. Start a call to begin.</div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/auth.js?v=5"></script>
+  <script src="/call.js?v=4"></script>
+  <script src="/palette.js?v=1"></script>
+</body>
+</html>

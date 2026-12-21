@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NephroPlus RRS — Billing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=2" />
+</head>
+<body class="app-body">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-logo"><img src="/assets/nephroplus-logo.svg" alt="NephroPlus" /></div>
+      <button class="side-edge-toggle js-side-toggle" aria-label="Toggle sidebar" title="Collapse / expand">‹</button>
+      <nav class="side-menu">
+        <div class="menu-label">MENU</div>
+        <a class="menu-item" href="/dashboard.html"><span class="mi-ic">▦</span><span class="mi-txt">Overview</span></a>
+        <a class="menu-item" href="/call.html"><span class="mi-ic">☎</span><span class="mi-txt">Call Console</span></a>
+        <a class="menu-item" href="/kanban.html"><span class="mi-ic">▤</span><span class="mi-txt">Board</span></a>
+        <a class="menu-item" href="/centers.html"><span class="mi-ic">◎</span><span class="mi-txt">Center Performance</span></a>
+        <a class="menu-item active" href="/billing.html"><span class="mi-ic">₹</span><span class="mi-txt">Billing</span></a>
+        <a class="menu-item" href="/hr.html"><span class="mi-ic">☺</span><span class="mi-txt">HR / Users</span></a>
+        <a class="menu-item" href="/api/rr/export"><span class="mi-ic">⤓</span><span class="mi-txt">Export</span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="side-tag">Enabling a Normal Life</div>
+        <div class="side-user">
+          <div class="avatar" id="avatar">A</div>
+          <div class="su-info"><b id="nav-user">agent</b><span>NephroPlus RRS</span></div>
+        </div>
+        <button id="logout-btn" class="side-logout">Log out</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button class="side-toggle js-side-toggle" title="Toggle menu">☰</button>
+        <div>
+          <div class="crumb2">Dashboard · Billing · Bills List</div>
+          <h1 class="welcome-h">Billing</h1>
+        </div>
+        <div class="top-actions">
+          <button id="create-bill" class="btn-primary2">+ Create Bill</button>
+        </div>
+      </header>
+
+      <div class="sec-label"><span class="sec-dot c-navy"></span> FILTER</div>
+      <div class="pcard">
+        <div class="filters billing-filters">
+          <input id="f-center" placeholder="Select Center" />
+          <label class="date-fld">Start <input id="f-from" type="date" /></label>
+          <label class="date-fld">End <input id="f-to" type="date" /></label>
+          <input id="f-guest" placeholder="Select Guest" />
+          <input id="f-bill" placeholder="Bill Number" />
+          <input id="f-receipt" placeholder="Receipt Number" />
+          <select id="f-pay"><option value="">Payment Mode</option><option>Cash</option><option>Card</option><option>UPI</option><option>Insurance</option><option>Online</option></select>
+          <select id="f-status"><option value="">Bill Status</option><option value="paid">Paid</option><option value="unpaid">Unpaid</option><option value="partial">Partial</option><option value="cancelled">Cancelled</option></select>
+          <select id="f-draft"><option value="">Is Draft</option><option value="yes">Yes</option><option value="no">No</option></select>
+          <button id="apply-btn" class="btn-primary2 sm">Apply Filter</button>
+          <a id="clear-btn" class="clearlink">Clear all</a>
+          <span id="tbl-count" class="count-badge" style="margin-left:auto">0</span>
+        </div>
+      </div>
+
+      <div class="sec-label"><span class="sec-dot c-coral"></span> BILLS LIST</div>
+      <div class="pcard">
+        <div class="table-wrap">
+          <table class="rr-table">
+            <thead>
+              <tr><th>Bill #</th><th>Receipt #</th><th>Date</th><th>Center</th><th>Guest</th><th>Patient</th><th>Amount</th><th>Mode</th><th>Status</th><th>Draft</th></tr>
+            </thead>
+            <tbody id="bill-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Bill modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head"><span>Create Bill</span><button id="m-close" class="m-close">×</button></div>
+      <div class="modal-body form-grid">
+        <label>Center<input id="b-center" placeholder="e.g. Hyderabad - Banjara Hills" /></label>
+        <label>Guest<input id="b-guest" placeholder="Guest / account name" /></label>
+        <label>Patient<input id="b-patient" placeholder="Patient name" /></label>
+        <label>Amount (₹)<input id="b-amount" type="number" placeholder="0" /></label>
+        <label>Payment Mode<select id="b-pay"><option>Cash</option><option>Card</option><option>UPI</option><option>Insurance</option><option>Online</option></select></label>
+        <label>Bill Status<select id="b-status"><option value="unpaid">Unpaid</option><option value="paid">Paid</option><option value="partial">Partial</option></select></label>
+        <label>Casesheet Status<input id="b-case" placeholder="optional" /></label>
+        <label>Is Draft<select id="b-draft"><option value="no">No</option><option value="yes">Yes</option></select></label>
+      </div>
+      <div class="modal-foot">
+        <span class="m-foot-label" id="b-msg"></span>
+        <button id="b-save" class="btn-primary2 sm">Save Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/auth.js?v=5"></script>
+  <script src="/billing.js?v=1"></script>
+  <script src="/palette.js?v=1"></script>
+</body>
+</html>

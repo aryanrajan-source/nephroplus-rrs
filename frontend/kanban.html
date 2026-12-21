@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NephroPlus RRS — Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=2" />
+</head>
+<body class="app-body">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-logo"><img src="/assets/nephroplus-logo.svg" alt="NephroPlus" /></div>
+      <button class="side-edge-toggle js-side-toggle" aria-label="Toggle sidebar" title="Collapse / expand">‹</button>
+      <nav class="side-menu">
+        <div class="menu-label">MENU</div>
+        <a class="menu-item" href="/dashboard.html"><span class="mi-ic">▦</span><span class="mi-txt">Overview</span></a>
+        <a class="menu-item" href="/call.html"><span class="mi-ic">☎</span><span class="mi-txt">Call Console</span></a>
+        <a class="menu-item active" href="/kanban.html"><span class="mi-ic">▤</span><span class="mi-txt">Board</span></a>
+        <a class="menu-item" href="/billing.html"><span class="mi-ic">₹</span><span class="mi-txt">Billing</span></a>
+        <a class="menu-item" href="/hr.html"><span class="mi-ic">☺</span><span class="mi-txt">HR / Users</span></a>
+        <a class="menu-item" href="/api/rr/export"><span class="mi-ic">⤓</span><span class="mi-txt">Export</span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="side-tag">Enabling a Normal Life</div>
+        <div class="side-user">
+          <div class="avatar" id="avatar">A</div>
+          <div class="su-info"><b id="nav-user">agent</b><span>NephroPlus RRS</span></div>
+        </div>
+        <button id="logout-btn" class="side-logout">Log out</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button class="side-toggle js-side-toggle" title="Toggle menu">☰</button>
+        <div>
+          <div class="crumb2">NephroPlus RRS · Board</div>
+          <h1 class="welcome-h">Resolution Board</h1>
+        </div>
+        <div class="top-actions">
+          <input id="k-search" class="k-search" placeholder="Search RR, center, bill…" />
+          <button id="k-refresh" class="btn-ghost">⟳ Refresh</button>
+        </div>
+      </header>
+
+      <div class="kanban" id="kanban">
+        <section class="kcol" data-status="pending">
+          <div class="kcol-head"><span class="kdot" style="background:#ef5a52"></span> Pending <span class="kcount" id="c-pending">0</span></div>
+          <div class="kcol-body" id="col-pending"></div>
+        </section>
+        <section class="kcol" data-status="in_progress">
+          <div class="kcol-head"><span class="kdot" style="background:#eaa52e"></span> In Progress <span class="kcount" id="c-in_progress">0</span></div>
+          <div class="kcol-body" id="col-in_progress"></div>
+        </section>
+        <section class="kcol" data-status="resolved">
+          <div class="kcol-head"><span class="kdot" style="background:#2fab8e"></span> Resolved <span class="kcount" id="c-resolved">0</span></div>
+          <div class="kcol-body" id="col-resolved"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/auth.js?v=5"></script>
+  <script src="/kanban.js?v=1"></script>
+  <script src="/palette.js?v=1"></script>
+</body>
+</html>

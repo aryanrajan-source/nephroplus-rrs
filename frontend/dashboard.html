@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NephroPlus RRS — Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=2" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="app-body">
+  <div class="app">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="side-logo"><img src="/assets/nephroplus-logo.svg" alt="NephroPlus" /></div>
+      <button class="side-edge-toggle js-side-toggle" aria-label="Toggle sidebar" title="Collapse / expand">‹</button>
+      <nav class="side-menu">
+        <div class="menu-label">MENU</div>
+        <a class="menu-item active"><span class="mi-ic">▦</span><span class="mi-txt">Overview</span></a>
+        <a class="menu-item" href="/call.html"><span class="mi-ic">☎</span><span class="mi-txt">Call Console</span></a>
+        <a class="menu-item" href="/kanban.html"><span class="mi-ic">▤</span><span class="mi-txt">Board</span></a>
+        <a class="menu-item" href="/centers.html"><span class="mi-ic">◎</span><span class="mi-txt">Center Performance</span></a>
+        <a class="menu-item" id="go-requests"><span class="mi-ic">☰</span><span class="mi-txt">Requests</span></a>
+        <a class="menu-item" href="/billing.html"><span class="mi-ic">₹</span><span class="mi-txt">Billing</span></a>
+        <a class="menu-item" href="/hr.html"><span class="mi-ic">☺</span><span class="mi-txt">HR / Users</span></a>
+        <a class="menu-item" id="go-alerts"><span class="mi-ic">✆</span><span class="mi-txt">WhatsApp Alerts</span></a>
+        <a class="menu-item" id="go-export" href="/api/rr/export"><span class="mi-ic">⤓</span><span class="mi-txt">Export</span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="side-tag">Enabling a Normal Life</div>
+        <div class="side-user">
+          <div class="avatar" id="avatar">A</div>
+          <div class="su-info"><b id="nav-user">agent</b><span>NephroPlus RRS</span></div>
+        </div>
+        <button id="logout-btn" class="side-logout">Log out</button>
+      </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <main class="content">
+      <header class="topbar">
+        <button class="side-toggle js-side-toggle" title="Toggle menu">☰</button>
+        <div>
+          <div class="crumb2">NephroPlus RRS · Overview</div>
+          <h1 class="welcome-h">Welcome back, <span id="user-name">NephroPlus</span></h1>
+        </div>
+        <div class="top-actions">
+          <span class="storage-chip"><span id="storage-status">●</span></span>
+          <span class="refreshed" id="refreshed">Last refreshed just now</span>
+          <button id="refresh-btn" class="btn-ghost">⟳ Refresh</button>
+          <a class="btn-primary2" href="/call.html">+ New Call</a>
+        </div>
+      </header>
+
+      <!-- Insight banner -->
+      <div class="insight">
+        <div class="ins-icon">✦</div>
+        <div class="ins-text" id="insight">Loading insights…</div>
+        <div class="ins-pill">Live</div>
+      </div>
+
+      <!-- AI Insights (Gemini) -->
+      <div class="ai-card">
+        <div class="ai-head">
+          <div class="ai-title"><span class="ai-spark">✨</span> AI Operations Brief <span class="ai-badge" id="ai-src">Gemini</span></div>
+          <button id="ai-refresh" class="btn-ghost sm">⟳ Regenerate</button>
+        </div>
+        <div class="ai-summary" id="ai-summary">Analyzing the queue with Gemini…</div>
+        <div class="ai-cols">
+          <div class="ai-block risk"><h4>⚠ Risk Alerts</h4><ul id="ai-alerts"></ul></div>
+          <div class="ai-block rec"><h4>✓ Recommendations</h4><ul id="ai-recs"></ul></div>
+        </div>
+      </div>
+
+      <!-- KEY METRICS -->
+      <div class="sec-label"><span class="sec-dot c-navy"></span> KEY METRICS</div>
+      <div class="metric-grid">
+        <div class="metric-card" style="--accent:#0b5e86">
+          <div class="mc-top"><div class="mc-icon">▦</div><div class="mc-trend" id="tr-total"></div></div>
+          <div class="mc-num" id="kpi-total">0</div>
+          <div class="mc-label">Total Requests</div>
+          <div class="mc-sub">all resolution requests</div>
+          <canvas class="mc-spark" id="sp-total" height="34"></canvas>
+        </div>
+        <div class="metric-card" style="--accent:#4a9ed6">
+          <div class="mc-top"><div class="mc-icon">◔</div><div class="mc-trend" id="tr-pending"></div></div>
+          <div class="mc-num" id="kpi-pending">0</div>
+          <div class="mc-label">Pending</div>
+          <div class="mc-sub">awaiting resolution</div>
+          <canvas class="mc-spark" id="sp-pending" height="34"></canvas>
+        </div>
+        <div class="metric-card" style="--accent:#2fab8e">
+          <div class="mc-top"><div class="mc-icon">✓</div><div class="mc-trend" id="tr-resolved"></div></div>
+          <div class="mc-num" id="kpi-resolved">0</div>
+          <div class="mc-label">Resolved</div>
+          <div class="mc-sub">closed requests</div>
+          <canvas class="mc-spark" id="sp-resolved" height="34"></canvas>
+        </div>
+        <div class="metric-card" style="--accent:#ef5a52">
+          <div class="mc-top"><div class="mc-icon">⚠</div><div class="mc-trend" id="tr-breached"></div></div>
+          <div class="mc-num" id="kpi-breached">0</div>
+          <div class="mc-label">SLA Breached</div>
+          <div class="mc-sub">past target time</div>
+          <canvas class="mc-spark" id="sp-breached" height="34"></canvas>
+        </div>
+      </div>
+
+      <!-- OVERVIEW STATS -->
+      <div class="sec-label"><span class="sec-dot c-coral"></span> OVERVIEW STATS</div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="sc-icon b-blue">⌁</div><div><div class="sc-num" id="kpi-today">0</div><div class="sc-label">Today's requests</div></div></div>
+        <div class="stat-card"><div class="sc-icon b-green">◷</div><div><div class="sc-num" id="kpi-avg">0</div><div class="sc-label">Avg resolve (hrs)</div></div></div>
+        <div class="stat-card"><div class="sc-icon b-navy">⌂</div><div><div class="sc-num" id="kpi-centers">0</div><div class="sc-label">Active centers</div></div></div>
+        <div class="stat-card"><div class="sc-icon b-coral">%</div><div><div class="sc-num" id="kpi-rate">0%</div><div class="sc-label">Resolution rate</div></div></div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="sec-label"><span class="sec-dot c-blue"></span> ANALYTICS</div>
+      <div class="charts">
+        <div class="pcard chart-wide">
+          <div class="pcard-h"><span>Daily request activity</span><span class="legend-dots"><i class="ld" style="background:#17324a"></i>Requests</span></div>
+          <canvas id="ch-trend"></canvas>
+        </div>
+        <div class="pcard"><div class="pcard-h"><span>Requests by intent</span></div><canvas id="ch-intent"></canvas></div>
+        <div class="pcard"><div class="pcard-h"><span>Status breakdown</span></div><canvas id="ch-status"></canvas></div>
+        <div class="pcard"><div class="pcard-h"><span>By center</span></div><canvas id="ch-center"></canvas></div>
+        <div class="pcard"><div class="pcard-h"><span>By team</span></div><canvas id="ch-team"></canvas></div>
+      </div>
+
+      <!-- REQUESTS -->
+      <div class="sec-label" id="requests-anchor"><span class="sec-dot c-navy"></span> RESOLUTION REQUESTS</div>
+      <div class="pcard">
+        <div class="filters">
+          <select id="f-intent"><option value="">All Intents</option></select>
+          <select id="f-status">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+          <select id="f-team"><option value="">All Teams</option></select>
+          <input id="f-center" placeholder="Center" />
+          <input id="f-bill" placeholder="Bill Number" />
+          <label class="date-fld">From <input id="f-from" type="date" /></label>
+          <label class="date-fld">To <input id="f-to" type="date" /></label>
+          <button id="apply-btn" class="btn-primary2 sm">Apply</button>
+          <a id="clear-btn" class="clearlink">Clear</a>
+          <span id="tbl-count" class="count-badge" style="margin-left:auto">0</span>
+        </div>
+        <div class="table-wrap">
+          <table class="rr-table">
+            <thead>
+              <tr>
+                <th>RR ID</th><th>Time</th><th>Center</th><th>Bill</th>
+                <th>Intent</th><th>Action</th><th>Team</th><th>Priority</th>
+                <th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="rr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- WHATSAPP ALERTS -->
+      <div class="sec-label" id="alerts-anchor"><span class="sec-dot c-coral"></span> WHATSAPP ALERTS TO CENTER MANAGERS</div>
+      <div class="pcard">
+        <div class="filters">
+          <span class="wa-mode" id="wa-mode">checking…</span>
+          <button id="scan-btn" class="btn-primary2 sm">⟳ Run 24h reminder scan</button>
+          <span id="notif-count" class="count-badge" style="margin-left:auto">0</span>
+        </div>
+        <div class="table-wrap">
+          <table class="rr-table">
+            <thead>
+              <tr><th>Time</th><th>Type</th><th>Center</th><th>Manager</th><th>Phone</th><th>Channel</th><th>Status</th><th>Ticket</th></tr>
+            </thead>
+            <tbody id="notif-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- RR detail modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="m-title">RR Details</span>
+        <button id="m-close" class="m-close">×</button>
+      </div>
+      <div id="m-body" class="modal-body"></div>
+      <div id="ai-suggest-box" class="ai-suggest hidden"></div>
+      <div class="modal-foot">
+        <button id="ai-suggest-btn" class="btn-xs" style="background:linear-gradient(90deg,#7c5cff,#4a9ed6)">✨ AI Suggest</button>
+        <span class="m-foot-label">Update status:</span>
+        <button class="btn-xs st-btn" data-s="pending" style="background:#ef5a52">Pending</button>
+        <button class="btn-xs st-btn" data-s="in_progress" style="background:#eaa52e">In Progress</button>
+        <button class="btn-xs st-btn" data-s="resolved" style="background:#2fab8e">Resolved</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/auth.js?v=5"></script>
+  <script src="/dashboard.js?v=6"></script>
+  <script src="/palette.js?v=1"></script>
+</body>
+</html>

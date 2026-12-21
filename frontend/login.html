@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NephroPlus RRS — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=2" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <img class="login-logo" src="/assets/nephroplus-logo.svg" alt="NephroPlus" />
+      <div class="login-sub">Resolution Request System</div>
+      <form id="login-form" class="login-form">
+        <label class="fld"><span>Username</span><input id="u" autocomplete="username" placeholder="agent" /></label>
+        <label class="fld"><span>Password</span><input id="p" type="password" autocomplete="current-password" placeholder="••••••" /></label>
+        <div id="err" class="login-err hidden">Invalid credentials</div>
+        <button class="btn-call login-btn" type="submit">Sign In</button>
+      </form>
+      <div class="login-hint">Demo: <b>agent / nephro</b> &nbsp;·&nbsp; <b>admin / admin</b></div>
+    </div>
+  </div>
+  <script src="/auth.js"></script>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("u").value.trim();
+      const p = document.getElementById("p").value;
+      const role = Auth.check(u, p);
+      if (role) { Auth.login(u, role); location.href = "/dashboard.html"; }
+      else { document.getElementById("err").classList.remove("hidden"); }
+    });
+  </script>
+</body>
+</html>

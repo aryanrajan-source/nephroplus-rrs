@@ -1,0 +1,12 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+service_account.json
+
+# Runtime data (regenerate with seed scripts)
+data/*.csv
+data/attachments/
