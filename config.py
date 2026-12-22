@@ -33,6 +33,12 @@ def has_gemini() -> bool:
 WHATSAPP_TOKEN = os.getenv("WHATSAPP_TOKEN", "")
 WHATSAPP_PHONE_ID = os.getenv("WHATSAPP_PHONE_ID", "")
 WHATSAPP_API_VERSION = os.getenv("WHATSAPP_API_VERSION", "v21.0")
+# Approved Meta template names. If set, the FIRST message (outside the 24h
+# session window) is sent as a template so WhatsApp accepts it. Leave blank to
+# always send free text (only works inside an open session).
+WHATSAPP_NEW_TEMPLATE = os.getenv("WHATSAPP_NEW_TEMPLATE", "")
+WHATSAPP_REMINDER_TEMPLATE = os.getenv("WHATSAPP_REMINDER_TEMPLATE", "")
+WHATSAPP_TEMPLATE_LANG = os.getenv("WHATSAPP_TEMPLATE_LANG", "en")
 # hours after which an unresolved complaint triggers a reminder to the manager
 REMINDER_HOURS = float(os.getenv("REMINDER_HOURS", "24"))
 # how often the background scheduler scans for overdue tickets (seconds)

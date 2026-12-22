@@ -45,22 +45,52 @@ def _log(rr_id, center, to_name, to_phone, kind, channel, status, message):
 
 
 # ---------------- transport ----------------
-def _send_whatsapp(phone: str, text: str) -> tuple[bool, str]:
-    """Return (sent_via_api, channel). Falls back to local log."""
-    if not config.has_whatsapp():
-        return False, "log"
+def _post(payload: dict) -> tuple[bool, str]:
+    """POST a ready payload to the Meta WhatsApp Cloud API."""
     import requests
     url = (f"https://graph.facebook.com/{config.WHATSAPP_API_VERSION}"
            f"/{config.WHATSAPP_PHONE_ID}/messages")
     headers = {"Authorization": f"Bearer {config.WHATSAPP_TOKEN}",
                "Content-Type": "application/json"}
-    payload = {"messaging_product": "whatsapp", "to": phone,
-               "type": "text", "text": {"body": text}}
     try:
         r = requests.post(url, headers=headers, json=payload, timeout=15)
-        return (r.status_code < 300), ("whatsapp" if r.status_code < 300 else "error")
-    except Exception:
+        ok = r.status_code < 300
+        if not ok:
+            print("WhatsApp API error:", r.status_code, r.text[:300])
+        return ok, ("whatsapp" if ok else "error")
+    except Exception as e:
+        print("WhatsApp send error:", e)
         return False, "error"
+
+
+def _send_whatsapp(phone: str, text: str, template: str = "",
+                   params: list[str] | None = None) -> tuple[bool, str]:
+    """Send via Meta Cloud API, else fall back to the local log.
+
+    If a `template` name is configured we send an approved template message
+    (works for the FIRST contact / outside the 24h session window). Otherwise
+    a plain text message is sent (only delivered inside an open session).
+    """
+    if not config.has_whatsapp():
+        return False, "log"
+    if template:
+        payload = {
+            "messaging_product": "whatsapp", "to": phone, "type": "template",
+            "template": {
+                "name": template,
+                "language": {"code": config.WHATSAPP_TEMPLATE_LANG},
+                "components": [{
+                    "type": "body",
+                    "parameters": [{"type": "text", "text": str(p)} for p in (params or [])],
+                }],
+            },
+        }
+        ok, channel = _post(payload)
+        return ok, ("template" if ok else channel)
+    # free-text (session message)
+    payload = {"messaging_product": "whatsapp", "to": phone,
+               "type": "text", "text": {"body": text}}
+    return _post(payload)
 
 
 # ---------------- messages ----------------
@@ -89,6 +119,29 @@ def _msg_reminder(rr: dict, mgr: dict, hrs: float) -> str:
     )
 
 
+# Template body parameters ({{1}}, {{2}}, ...). Keep this order in sync with
+# the template you get approved in Meta Business Manager.
+def _params_new(rr: dict, mgr: dict) -> list[str]:
+    # e.g. body: "Hi {{1}}, new complaint {{2}} logged for {{3}}. Ticket {{4}}, priority {{5}}."
+    return [
+        mgr.get("name", "Manager"),
+        rr.get("intent", "") or "general",
+        rr.get("center", "") or "your center",
+        rr.get("rr_id", ""),
+        rr.get("priority", "normal") or "normal",
+    ]
+
+
+def _params_reminder(rr: dict, mgr: dict, hrs: float) -> list[str]:
+    # e.g. body: "Reminder {{1}}: ticket {{2}} for {{3}} is open after {{4}} hours."
+    return [
+        mgr.get("name", "Manager"),
+        rr.get("rr_id", ""),
+        rr.get("center", "") or "your center",
+        str(int(hrs)),
+    ]
+
+
 # ---------------- public actions ----------------
 def notify_new_complaint(rr: dict) -> dict:
     """Alert the center manager about a freshly logged complaint."""
@@ -100,7 +153,9 @@ def notify_new_complaint(rr: dict) -> dict:
         return {"sent": False, "reason": "no_manager"}
 
     text = _msg_new(rr, mgr)
-    ok, channel = _send_whatsapp(mgr["phone"], text)
+    ok, channel = _send_whatsapp(mgr["phone"], text,
+                                 template=config.WHATSAPP_NEW_TEMPLATE,
+                                 params=_params_new(rr, mgr))
     status = "sent" if (ok or channel == "log") else "failed"
     _log(rr.get("rr_id", ""), center, mgr.get("name", ""), mgr["phone"],
          "new", channel, status, text)
@@ -133,7 +188,9 @@ def run_reminders() -> int:
         if not mgr:
             continue
         text = _msg_reminder(t, mgr, hrs)
-        ok, channel = _send_whatsapp(mgr["phone"], text)
+        ok, channel = _send_whatsapp(mgr["phone"], text,
+                                     template=config.WHATSAPP_REMINDER_TEMPLATE,
+                                     params=_params_reminder(t, mgr, hrs))
         rstatus = "sent" if (ok or channel == "log") else "failed"
         _log(t.get("rr_id", ""), t.get("center", ""), mgr.get("name", ""),
              mgr["phone"], "reminder", channel, rstatus, text)
