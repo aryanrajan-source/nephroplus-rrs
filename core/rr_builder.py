@@ -36,6 +36,7 @@ def build(agent_result: dict, transcript: str, center_override: str = "",
         "source": "voice_agent",
         "conversation": json.dumps(conversation or [], ensure_ascii=False),
         "resolved_at": "",
+        "rr_sub_type": agent_result.get("rr_sub_type", ""),
     }
 
 
