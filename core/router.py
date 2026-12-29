@@ -27,6 +27,24 @@ SLA_TABLE = {
     "purchase_order":    ("normal", 48),
     "vendor_issue":      ("normal", 48),
     "stock_transfer":    ("normal", 24),
+    # HR Team
+    "leave_request":     ("normal", 24),
+    "payroll_issue":     ("high",   24),
+    "attendance_issue":  ("normal", 24),
+    "recruitment":       ("low",    72),
+    # Operations Team
+    "staff_shortage":    ("high",   8),
+    "facility_issue":    ("high",   12),
+    "machine_maintenance":("high",  6),
+    "scheduling":        ("normal", 24),
+    # Clinical Team
+    "patient_complaint": ("high",   8),
+    "clinical_query":    ("normal", 12),
+    "infection_control": ("high",   4),
+    # Quality Team
+    "audit_finding":     ("normal", 48),
+    "incident_report":   ("high",   8),
+    "feedback":          ("low",    72),
     # Fallback
     "general_query":     ("low",    72),
 }

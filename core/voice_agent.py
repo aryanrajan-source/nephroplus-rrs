@@ -168,6 +168,38 @@ def _keyword_fallback(transcript: str) -> dict:
         intent = "vendor_issue"
     elif "transfer" in t or "stock return" in t or "expiry" in t or "damaged" in t:
         intent = "stock_transfer"
+    # ---- HR ----
+    elif "leave" in t or "chutti" in t or "chhutti" in t:
+        intent = "leave_request"
+    elif "salary" in t or "payroll" in t or "payslip" in t or "tankhwah" in t:
+        intent = "payroll_issue"
+    elif "attendance" in t or "biometric" in t or "shift change" in t:
+        intent = "attendance_issue"
+    elif "recruit" in t or "hiring" in t or "onboard" in t or "interview" in t:
+        intent = "recruitment"
+    # ---- Operations ----
+    elif "staff short" in t or "nurse short" in t or "technician" in t or "staff nahi" in t:
+        intent = "staff_shortage"
+    elif "water" in t or "electricity" in t or "bijli" in t or " ac " in t or "cleanliness" in t or "facility" in t:
+        intent = "facility_issue"
+    elif "machine" in t or "ro plant" in t or "breakdown" in t or "maintenance" in t:
+        intent = "machine_maintenance"
+    elif "slot" in t or "roster" in t or "schedule" in t or "reschedule" in t:
+        intent = "scheduling"
+    # ---- Clinical ----
+    elif "patient complaint" in t or "behaviour" in t or "behavior" in t or "waiting time" in t or "treatment quality" in t:
+        intent = "patient_complaint"
+    elif "protocol" in t or "medication" in t or "lab report" in t or "diet" in t:
+        intent = "clinical_query"
+    elif "infection" in t or "hygiene" in t or "steriliz" in t:
+        intent = "infection_control"
+    # ---- Quality ----
+    elif "audit" in t or "nabh" in t or "non-conformity" in t or "documentation" in t:
+        intent = "audit_finding"
+    elif "incident" in t or "adverse" in t or "near miss" in t:
+        intent = "incident_report"
+    elif "feedback" in t or "suggestion" in t or "complaint box" in t:
+        intent = "feedback"
     bill = re.search(r"\b(\d{3,8})\b", transcript)
     return {"intent": intent, "center": "", "patient": "",
             "bill_id": bill.group(1) if bill else "", "rr_sub_type": "",
