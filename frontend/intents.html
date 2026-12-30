@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NephroPlus RRS — Intents & Routing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=2" />
+</head>
+<body class="app-body">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-logo"><img src="/assets/nephroplus-logo.svg" alt="NephroPlus" /></div>
+      <button class="side-edge-toggle js-side-toggle" aria-label="Toggle sidebar" title="Collapse / expand">‹</button>
+      <nav class="side-menu">
+        <div class="menu-label">MENU</div>
+        <a class="menu-item" href="/dashboard.html"><span class="mi-ic">▦</span><span class="mi-txt">Overview</span></a>
+        <a class="menu-item" href="/call.html"><span class="mi-ic">☎</span><span class="mi-txt">Call Console</span></a>
+        <a class="menu-item" href="/kanban.html"><span class="mi-ic">▤</span><span class="mi-txt">Board</span></a>
+        <a class="menu-item active" href="/intents.html"><span class="mi-ic">❖</span><span class="mi-txt">Intents & Routing</span></a>
+        <a class="menu-item" href="/centers.html"><span class="mi-ic">◎</span><span class="mi-txt">Center Performance</span></a>
+        <a class="menu-item" href="/billing.html"><span class="mi-ic">₹</span><span class="mi-txt">Billing</span></a>
+        <a class="menu-item" href="/hr.html"><span class="mi-ic">☺</span><span class="mi-txt">HR / Users</span></a>
+        <a class="menu-item" href="/api/rr/export"><span class="mi-ic">⤓</span><span class="mi-txt">Export</span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="side-tag">Enabling a Normal Life</div>
+        <div class="side-user">
+          <div class="avatar" id="avatar">A</div>
+          <div class="su-info"><b id="nav-user">agent</b><span>NephroPlus RRS</span></div>
+        </div>
+        <button id="logout-btn" class="side-logout">Log out</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button class="side-toggle js-side-toggle" title="Toggle menu">☰</button>
+        <div>
+          <div class="crumb2">NephroPlus RRS · Configuration</div>
+          <h1 class="welcome-h">Intents & Routing</h1>
+        </div>
+        <div class="top-actions">
+          <input id="search" class="k-search" placeholder="Search intent…" />
+          <span class="count-badge" id="total-badge" style="padding:7px 13px">0 intents</span>
+        </div>
+      </header>
+
+      <div class="insight">
+        <div class="ins-icon">❖</div>
+        <div class="ins-text">Every complaint is auto-classified into one of these <b>intents</b> and routed to its <b>owning team</b> with a priority &amp; SLA. The center manager is alerted on WhatsApp instantly.</div>
+        <div class="ins-pill">Auto-routing</div>
+      </div>
+
+      <div id="dept-wrap"></div>
+    </main>
+  </div>
+
+  <script src="/auth.js?v=5"></script>
+  <script src="/intents.js?v=1"></script>
+  <script src="/palette.js?v=1"></script>
+</body>
+</html>

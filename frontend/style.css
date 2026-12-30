@@ -619,3 +619,26 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--soft-blu
 .modal-box{border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);animation:fadeUp .3s var(--ease) both}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Intents & Routing page ===== */
+.dept-card{background:var(--pcard);border:1px solid var(--pline);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow-md)}
+.dept-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--pline)}
+.dept-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:var(--navy)}
+.dept-ic{font-size:18px}
+.dept-count{font-size:12.5px;color:var(--pmuted);font-weight:700}
+.intent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.intent-tile{border:1px solid var(--pline);border-left:4px solid var(--ic);border-radius:14px;padding:13px 15px;background:color-mix(in srgb,var(--ic) 4%,#fff);transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.dark .intent-tile{background:color-mix(in srgb,var(--ic) 10%,#162530)}
+.intent-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.it-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.it-dot{width:9px;height:9px;border-radius:50%;background:var(--ic)}
+.it-label{font-weight:800;font-size:14px;color:var(--ink);flex:1}
+.it-count{font-size:11px;font-weight:800;color:var(--ic);background:color-mix(in srgb,var(--ic) 15%,#fff);border-radius:20px;padding:1px 8px}
+.it-desc{font-size:12px;color:var(--pmuted);line-height:1.4;margin-bottom:9px;min-height:32px}
+.it-subs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.it-sub{font-size:10.5px;font-weight:600;background:#eef3f7;color:#5a6b7a;border-radius:6px;padding:2px 7px}
+.dark .it-sub{background:#1b2c37;color:#9fb1bd}
+.it-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--pline);padding-top:9px}
+.it-pri{font-size:10.5px;font-weight:800;text-transform:uppercase;border-radius:20px;padding:2px 9px}
+.it-sla{font-size:11px;font-weight:700;color:var(--navy)}
+.it-id{font-size:10px;color:#aab6c2;margin-left:auto;font-family:ui-monospace,monospace}

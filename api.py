@@ -103,6 +103,30 @@ def intents():
     return {"intents": INTENTS}
 
 
+@app.get("/api/intents/catalog")
+def intents_catalog():
+    """Intents grouped by owning team, with routing (priority + SLA) merged.
+    Powers the Intents & Routing menu page."""
+    from core.intents import DEPARTMENTS
+    tickets = sheet_store.get_tickets()
+    counts = Counter((t.get("intent") or "general_query") for t in tickets)
+    groups = []
+    for team, ids in DEPARTMENTS.items():
+        items = []
+        for iid in ids:
+            i = INTENT_MAP[iid]
+            r = router.route(iid)
+            items.append({
+                "id": iid, "label": i["label"], "desc": i["desc"],
+                "color": i["color"], "subtypes": i.get("subtypes", []),
+                "priority": r["priority"], "sla_hours": r["sla_hours"],
+                "count": counts.get(iid, 0),
+            })
+        groups.append({"team": team, "intents": items,
+                       "total": sum(x["count"] for x in items)})
+    return {"groups": groups, "total_intents": len(INTENT_MAP)}
+
+
 # ---------------- Call side: understand + store ----------------
 @app.post("/api/call/turn")
 def call_turn(body: TurnIn):
